@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会计与账簿发展史展厅 · 3D 互动展厅</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:#141c28;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;}
+  .bar{position:fixed;top:0;left:0;right:0;padding:16px 22px;background:linear-gradient(90deg,#1e3a5f,#162c4a);color:#fff;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.3);}
+  .bar h1{margin:0;font-size:19px;letter-spacing:1px;}
+  .bar p{margin:5px 0 0;font-size:13px;opacity:.85;}
+  model-viewer{width:100%;height:100%;--poster-color:#141c28;}
+  .hotspot{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#2f6fb0;color:#fff;font-size:15px;font-weight:bold;border:2px solid #fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4);}
+  .hotspot:hover{background:#4a8fd0;}
+  .info{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);padding:18px 22px;z-index:20;transform:translateY(110%);transition:transform .3s;max-height:45vh;overflow:auto;}
+  .info.show{transform:translateY(0);}
+  .info h2{margin:0 0 8px;color:#1e3a5f;font-size:17px;}
+  .info p{margin:0;font-size:14px;line-height:1.7;color:#333;}
+  .info .close{position:absolute;top:10px;right:16px;font-size:22px;cursor:pointer;color:#999;border:none;background:none;}
+  .tip{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:7px 14px;border-radius:20px;z-index:10;}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>会计与账簿发展史展厅</h1>
+  <p>江西财经大学会计学院 · 个人学习展示｜拖动旋转 · 滚轮缩放 · 点击蓝色圆点查看介绍</p>
+</div>
+
+<model-viewer id="mv" src="/misaki.github.io/hall.glb" camera-controls auto-rotate rotation-per-second="6deg"
+  environment-image="neutral" shadow-intensity="1" camera-orbit="35deg 75deg 9m" style="width:100%;height:100%;">
+
+  <button class="hotspot" slot="hotspot-1" data-title="展厅导览" data-body="本展厅以记账方法的演进为主线，从原始社会的结绳记事，到西周司会、唐宋四柱清册，再到1494年帕乔利确立的借贷复式记账法，兼收中外会计制度与代表人物。点击其余蓝点查看各板块。">◎</button>
+  <button class="hotspot" slot="hotspot-2" data-title="一、记账方法的起源" data-body="原始社会以结绳记事、刻木为契记录数量；商周甲骨与青铜器上出现会计式刻辞；西周设“司会”掌管国家财计；秦汉简牍形成收支流水账；唐宋四柱清册以“旧管＋新收－开除＝实在”平衡。古代以单式收付为主，重在记录与核对。">◎</button>
+  <button class="hotspot" slot="hotspot-3" data-title="二、复式记账的诞生" data-body="1494年卢卡·帕乔利在《算术、几何、比及比例概要》中系统阐述借贷复式记账法，确立“有借必有贷，借贷必相等”；工业革命后成本会计与折旧兴起，股份公司推动财务报表与审计发展，20世纪管理会计从财务会计中独立出来。">◎</button>
+  <button class="hotspot" slot="hotspot-4" data-title="三、会计的价值与传承" data-body="把账簿、制度与代表人物置于同一空间，用可视化界面降低门槛；为会计学习与课程案例提供直观辅助。从史料辨识、整理到界面呈现，亲手把书本上的会计史转化为可讲述的数字成果。">◎</button>
+  <button class="hotspot" slot="hotspot-5" data-title="中央展柜" data-body="展柜陈列会计史主题展品，可在此放置个人学习笔记、代表账簿模型或数字展品。">◎</button>
+
+  <!-- 热点世界坐标：对应四块展板与展柜 -->
+  <annotation slot="hotspot-1" position="0 -2.9 1.6" target="0 1.6 0" visible></annotation>
+  <annotation slot="hotspot-2" position="-3.9 0 1.6" target="1 0 0" visible></annotation>
+  <annotation slot="hotspot-3" position="3.9 0 1.6" target="-1 0 0" visible></annotation>
+  <annotation slot="hotspot-4" position="0 2.9 1.6" target="0 -1 0" visible></annotation>
+  <annotation slot="hotspot-5" position="0 0 0.9" target="0 1 0" visible></annotation>
+</model-viewer>
+
+<div class="info" id="info">
+  <button class="close" onclick="closeInfo()">×</button>
+  <h2 id="infoTitle"></h2>
+  <p id="infoBody"></p>
+</div>
+<div class="tip">拖动旋转 · 滚轮缩放 · 点蓝点看介绍</div>
+
+<script>
+  const mv=document.getElementById('mv');
+  const info=document.getElementById('info');
+  document.querySelectorAll('.hotspot').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.getElementById('infoTitle').textContent=btn.dataset.title;
+      document.getElementById('infoBody').textContent=btn.dataset.body;
+      info.classList.add('show');
+    });
+  });
+  function closeInfo(){info.classList.remove('show');}
+</script>
+</body>
+</html>
