@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阅读与成长 · 个人书单 3D 互动展厅</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:#f4efe4;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;}
+  .bar{position:fixed;top:0;left:0;right:0;padding:16px 22px;background:linear-gradient(90deg,#9b1b1e,#b08d57);color:#fff;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.3);}
+  .bar h1{margin:0;font-size:19px;letter-spacing:1px;}
+  .bar p{margin:5px 0 0;font-size:13px;opacity:.9;}
+  model-viewer{width:100%;height:100%;--poster-color:#f4efe4;}
+  .hotspot{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#9b1b1e;color:#fff;font-size:15px;font-weight:bold;border:2px solid #fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4);}
+  .hotspot:hover{background:#c0392b;}
+  .nav{position:fixed;top:78px;right:16px;z-index:20;display:flex;flex-direction:column;gap:8px;}
+  .nav button{padding:9px 14px;border:none;border-radius:10px;background:rgba(255,255,255,.92);color:#9b1b1e;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);}
+  .nav button:hover{background:#fff;}
+  .info{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.98);padding:20px 22px;z-index:20;transform:translateY(110%);transition:transform .3s;max-height:48vh;overflow:auto;border-top:3px solid #b08d57;}
+  .info.show{transform:translateY(0);}
+  .info .wrap{display:flex;gap:18px;align-items:flex-start;}
+  .info img.cover{width:96px;height:138px;object-fit:cover;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.2);flex-shrink:0;}
+  .info .txt{flex:1;}
+  .info h2{margin:0 0 6px;color:#9b1b1e;font-size:18px;}
+  .info .sub{color:#8a7a5e;font-size:13px;margin-bottom:8px;}
+  .info p{margin:0 0 10px;font-size:14px;line-height:1.75;color:#333;}
+  .info a{display:inline-block;color:#9b1b1e;font-size:14px;font-weight:bold;text-decoration:none;border-bottom:1px solid #9b1b1e;}
+  .info a:hover{color:#c0392b;}
+  .info .close{position:absolute;top:10px;right:16px;font-size:24px;cursor:pointer;color:#999;border:none;background:none;}
+  .tip{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:7px 14px;border-radius:20px;z-index:10;}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>阅读与成长 · 个人书单展厅</h1>
+  <p>江西财经大学会计在读 · 何言秋｜拖动旋转 · 滚轮缩放 · 点击红点看书单介绍，卡片内可点豆瓣链接</p>
+</div>
+
+<div class="nav">
+  <button onclick="gotoMain()">进入主厅 · 专业成长区</button>
+  <button onclick="gotoCircle()">进入圆厅 · 人文阅读区</button>
+</div>
+
+<model-viewer id="mv" src="books_hall.glb" camera-controls auto-rotate rotation-per-second="5deg"
+  environment-image="neutral" shadow-intensity="1" camera-orbit="40deg 70deg 12m" style="width:100%;height:100%;">
+
+  <!-- 主厅标题墙 -->
+  <button class="hotspot" slot="hotspot-1" data-title="阅读与成长 · 个人书单展厅" data-sub="专业打底 · 人文养气" data-cover="munger.jpg"
+    data-body="一个会计学生的阅读与学习：主厅是专业成长区，读《穷查理宝典》练多元思维，读《财务报表分析》打报表基本功；穿过连通门到圆形侧厅，是人文阅读区，读《人类简史》看大历史，读《小王子》守住好奇与真心。"
+    data-link="" data-linktext="">◎</button>
+  <!-- 穷查理宝典 -->
+  <button class="hotspot" slot="hotspot-2" data-title="《穷查理宝典》" data-sub="查理·芒格 · 多元思维模型" data-cover="munger.jpg"
+    data-body="芒格主张用跨学科的多元思维模型看问题，而不是只用单一框架。对我做财务分析和实证研究很有启发：遇到一个报表或一个现象，先多换几个角度，不被单一结论困住。"
+    data-link="https://book.douban.com/subject/10485011/" data-linktext="豆瓣阅读 →">◎</button>
+  <!-- 财务报表分析 -->
+  <button class="hotspot" slot="hotspot-3" data-title="《财务报表分析》" data-sub="张新民 · 报表基本功" data-cover="report.jpg"
+    data-body="会计专业的看家本领：把资产负债表、利润表、现金流量表读通，从科目结构看企业的经营质量。这也是我做新租赁准则与绿色投资实证时，读数据、做分析的底子。"
+    data-link="https://book.douban.com/subject/5387423/" data-linktext="豆瓣阅读 →">◎</button>
+  <!-- 人类简史 -->
+  <button class="hotspot" slot="hotspot-4" data-title="《人类简史》" data-sub="尤瓦尔·赫拉利 · 大历史视野" data-cover="sapiens.jpg"
+    data-body="从认知革命到科学革命，赫拉利用大尺度讲人类如何走到今天。它让我习惯追问“这件事在更长的时间里意味着什么”，做研究也更有纵深感；做数字展示项目同样需要：先看懂大背景，再讲好一个局部故事。"
+    data-link="https://book.douban.com/subject/25985021/" data-linktext="豆瓣阅读 →">◎</button>
+  <!-- 小王子 -->
+  <button class="hotspot" slot="hotspot-5" data-title="《小王子》" data-sub="圣埃克苏佩里 · 保持好奇与真诚" data-cover="prince.jpg"
+    data-body="“真正重要的东西，用眼睛是看不见的。”在被数据和表格填满的学习里，这本书提醒我保留好奇心和对人的关注。做展厅、做内容，最终打动别人的也是这些看不见的用心。"
+    data-link="https://book.douban.com/subject/1084336" data-linktext="豆瓣阅读 →">◎</button>
+  <!-- 关于我 -->
+  <button class="hotspot" slot="hotspot-6" data-title="关于我 · 何言秋" data-sub="江西财经大学会计在读" data-cover=""
+    data-body="江西财经大学会计专业在读，已通过初级会计职称。这学期在学 Stata 实证分析、Python 数据爬虫与网页开发；正在用 AI 工具做视频生成与剪辑，Blender 入门中。喜欢把资料梳理成清晰的结构，愿意从零上手新工具，希望参与数字展示类项目，把内容讲得清楚又好看。"
+    data-link="https://misaki177.github.io/misaki.github.io/" data-linktext="我的个人主页 →">◎</button>
+
+  <annotation slot="hotspot-1" position="0 -2.92 1.7" target="0 0 0" visible></annotation>
+  <annotation slot="hotspot-2" position="-3.92 -1.2 1.7" target="0 0 0" visible></annotation>
+  <annotation slot="hotspot-3" position="3.92 -2.2 1.7" target="0 0 0" visible></annotation>
+  <annotation slot="hotspot-4" position="7.85 -1.79 1.35" target="8.5 0 1.35" visible></annotation>
+  <annotation slot="hotspot-5" position="9.45 -1.65 1.35" target="8.5 0 1.35" visible></annotation>
+  <annotation slot="hotspot-6" position="10.37 -0.33 1.35" target="8.5 0 1.35" visible></annotation>
+</model-viewer>
+
+<div class="info" id="info">
+  <button class="close" onclick="closeInfo()">×</button>
+  <div class="wrap">
+    <img class="cover" id="infoCover" style="display:none" alt="封面">
+    <div class="txt">
+      <h2 id="infoTitle"></h2>
+      <div class="sub" id="infoSub"></div>
+      <p id="infoBody"></p>
+      <a id="infoLink" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+</div>
+<div class="tip">拖动旋转 · 滚轮缩放 · 点红点看介绍</div>
+
+<script>
+  const mv=document.getElementById('mv');
+  const info=document.getElementById('info');
+  document.querySelectorAll('.hotspot').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.getElementById('infoTitle').textContent=btn.dataset.title;
+      document.getElementById('infoSub').textContent=btn.dataset.sub||'';
+      document.getElementById('infoBody').textContent=btn.dataset.body;
+      const cover=document.getElementById('infoCover');
+      if(btn.dataset.cover){cover.src=btn.dataset.cover;cover.style.display='block';}
+      else{cover.style.display='none';}
+      const link=document.getElementById('infoLink');
+      if(btn.dataset.link){link.href=btn.dataset.link;link.textContent=btn.dataset.linktext||'了解更多 →';link.style.display='inline-block';}
+      else{link.style.display='none';}
+      info.classList.add('show');
+    });
+  });
+  function closeInfo(){info.classList.remove('show');}
+  function gotoMain(){mv.cameraOrbit='40deg 70deg 12m';}
+  function gotoCircle(){mv.cameraOrbit='70deg 75deg 18m';}
+</script>
+</body>
+</html>
