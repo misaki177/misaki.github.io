@@ -197,6 +197,14 @@
     }
     .photo-wall img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
     @media (max-width: 600px) { .photo-wall { grid-template-columns: repeat(2, 1fr); } }
+    .thumb-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .thumb-row a { flex: 1 1 180px; min-width: 160px; }
+    .thumb-row img {
+      width: 100%; border-radius: 10px; aspect-ratio: 16 / 9; object-fit: cover;
+      border: 1px solid #e5e7eb; transition: 0.2s;
+    }
+    .thumb-row a:hover img { border-color: #2563eb; }
+    .thumb-cap { font-size: 12.5px; color: #94a3b8; margin-top: 6px; line-height: 1.5; }
     .work-desc {
       margin-top: 16px; padding: 14px 16px; background: #f8fafc;
       border-left: 3px solid #2563eb; border-radius: 8px;
@@ -383,14 +391,14 @@
             <div class="card-body">
               <span class="badge">实证研究 · 进行中</span>
               <h3>实证研究：新租赁准则与绿色投资</h3>
-              <p>以 2016–2023 年 A 股上市公司为样本，基于 CSMAR / Wind 数据库，用双重差分（DID）模型研究新租赁准则实施对企业绿色投资的影响；这学期在学 Stata，完成数据清洗、缩尾处理、固定效应回归与稳健性检验的练习。研究材料整理后会在此附上。</p>
+              <p>以 2016–2023 年 A 股上市公司为样本，基于 CSMAR / Wind 数据库，用双重差分（DID）模型研究新租赁准则实施对企业绿色投资的影响；这学期在学 Stata，完成数据清洗、缩尾处理、固定效应回归与稳健性检验的练习。下面是已跑出的部分回归结果（学习练习性质，非最终成稿）。</p>
               <div class="media-block">
                 <div class="work-desc">
-                  <h4>研究思路</h4>
-                  <p>以新租赁准则的实施作为准自然实验，比较受准则影响程度不同的公司在政策前后绿色投资的变化，识别准则对企业绿色投资行为的因果效应；目前正在 Stata 中完成样本筛选、变量构造、回归与结果导出的完整流程。</p>
+                  <h4>研究思路与已完成结果</h4>
+                  <p>以新租赁准则的实施作为准自然实验，比较受准则影响程度不同的公司在政策前后绿色投资的变化，识别准则对企业绿色投资行为的因果效应。样本 2437 个观测，已完成描述统计、相关矩阵、基础回归、机制检验（应计盈余管理 AbsDA、融资约束 SA）与国有 / 民营、重污染 / 非重污染异质性分析，结果见下方文档。</p>
                 </div>
                 <div class="doc-list">
-                  <span class="placeholder">研究报告 / 说明文档整理中，稍后可在此查看</span>
+                  <a href="stata_results.docx" target="_blank">📄 部分回归结果.docx（描述统计 / 相关矩阵 / 基础回归 / 机制检验 / 异质性分析）</a>
                 </div>
               </div>
             </div>
@@ -400,16 +408,25 @@
             <div class="card-body">
               <span class="badge">Python 爬虫 · 在学</span>
               <h3>Python 数据爬虫（在学）</h3>
-              <p>这学期在学 Selenium 自动化抓取网页信息，练习数据采集、结构化整理与结果保存，熟悉浏览器自动化操作流程与页面元素定位，为后续研究取数打基础。成果截图整理后会放在这里。</p>
+              <p>这学期在学 Selenium / Scrapy 自动化抓取网页信息，练习数据采集、结构化整理与结果保存，熟悉浏览器自动化操作与页面元素定位，为后续研究取数打基础。下面是几组练习过程截图（次要练习记录，可点开看大图）。</p>
               <div class="media-block">
                 <div class="work-desc">
                   <h4>练习内容</h4>
-                  <p>使用 Python + Selenium 模拟浏览器操作，定位页面元素、翻页抓取、将采集到的信息整理为表格化数据并导出；侧重把网页上的非结构化信息稳定地采集下来，为实证研究的数据来源做准备。</p>
+                  <p>使用 Python + Selenium / Scrapy 模拟浏览器操作，定位页面元素、翻页抓取、将采集到的信息整理为表格化数据并导出；侧重把网页上的非结构化信息稳定地采集下来，为实证研究的数据来源做准备。</p>
                 </div>
-                <div class="photo-wall">
-                  <div class="ph">爬虫成果截图（待补充）</div>
-                  <div class="ph">数据样例截图（待补充）</div>
-                  <div class="ph">运行过程截图（待补充）</div>
+                <div class="thumb-row">
+                  <a href="crawler_1.jpg" target="_blank">
+                    <img src="crawler_1.jpg" alt="Scrapy 爬虫运行日志与 XPath 选择器练习">
+                    <div class="thumb-cap">Scrapy 运行日志与 XPath 选择器练习</div>
+                  </a>
+                  <a href="crawler_2.jpg" target="_blank">
+                    <img src="crawler_2.jpg" alt="浏览器开发者工具定位页面元素与抓取代码">
+                    <div class="thumb-cap">DevTools 定位元素与抓取脚本</div>
+                  </a>
+                  <a href="crawler_3.jpg" target="_blank">
+                    <img src="crawler_3.jpg" alt="Selenium 与浏览器驱动环境安装">
+                    <div class="thumb-cap">Selenium / 驱动环境安装</div>
+                  </a>
                 </div>
               </div>
             </div>
